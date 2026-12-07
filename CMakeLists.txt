@@ -15,6 +15,11 @@ set(SRC_LIST
     PetrolEngine.cpp
 )
 
-add_executable(${PROJECT_NAME} ${SRC_LIST})
+add_executable(${PROJECT_NAME} )
+add_executable(${SRC_LIST})
 target_compile_options(${PROJECT_NAME} PUBLIC -Wall -Werror -Wpedantic -Wextra)
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR})
+
+add_test(NAME InvalidGearThrowException COMMAND ${PROJECT_NAME}-ut)
+
+ enable_testing()
