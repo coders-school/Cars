@@ -7,5 +7,12 @@ ElectricCar::ElectricCar(ElectricEngine* engine)
     std::cout << __FUNCTION__ << std::endl;
 }
 
-ElectricCar::~ElectricCar()       { delete engine_; }
+ElectricCar::~ElectricCar()       { std::cout << __FUNCTION__ << std::endl; }
 void ElectricCar::charge()        { std::cout << __FUNCTION__ << std::endl; }
+void ElectricCar::changeEngine(ElectricEngine* ee) {
+    delete engine_;
+    engine_ = ee;
+}
+void ElectricCar::refill() {
+    charge();
+}

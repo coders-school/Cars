@@ -2,12 +2,14 @@
 #include <iostream>
 
 HybridCar::HybridCar(PetrolEngine* petrolEng, ElectricEngine* electricEng)
-    : PetrolCar(petrolEng),
-      ElectricCar(electricEng)
+    : ElectricCar(electricEng)
+    , PetrolCar(petrolEng)
 {
     std::cout << __FUNCTION__ << std::endl;
 }
 
 HybridCar::~HybridCar()       { std::cout << __FUNCTION__ << std::endl; }
-
-void HybridCar::refill()      { std::cout << __FUNCTION__ << std::endl; }
+void HybridCar::refill() {
+    ElectricCar::refill();
+    PetrolCar::refill();
+}

@@ -1,16 +1,16 @@
 #pragma once
-
-#include "ElectricEngine.hpp"
 #include "Car.hpp"
+#include "ElectricEngine.hpp"
 
-class ElectricCar : virtual public Car
+class ElectricCar : public virtual Car
 {
 public:
     ElectricCar(ElectricEngine* engine);
-    virtual ~ElectricCar();
+    ~ElectricCar();
 
-    void refill() override { charge(); }
-    
+    void changeEngine(ElectricEngine* ee);
+    void refill() override;
+
 private:
     void charge();
     ElectricEngine* engine_;

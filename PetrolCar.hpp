@@ -2,14 +2,16 @@
 #include "PetrolEngine.hpp"
 #include "Car.hpp"
 
+
 class PetrolCar : virtual public Car
 {
 public:
     PetrolCar(PetrolEngine* engine);
-    virtual ~PetrolCar();
+    ~PetrolCar();
 
-    void refill() override { refuel(); }
-    
+    void changeEngine(PetrolEngine* pe);
+    void refill() override;
+
 private:
     void refuel();
     PetrolEngine* engine_;
