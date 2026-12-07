@@ -1,14 +1,19 @@
 #pragma once
-#include "ElectricCar.hpp"
-#include "ElectricEngine.hpp"
-#include "PetrolCar.hpp"
-#include "PetrolEngine.hpp"
-#include <iostream>
 
-class HybridCar : public ElectricCar, public PetrolCar
+
+#include "ElectricEngine.hpp"
+#include "PetrolEngine.hpp"
+
+#include "ElectricCar.hpp"
+#include "PetrolCar.hpp"
+
+class HybridCar : public PetrolCar,
+                  public ElectricCar
+                  
 {
 public:
     HybridCar(PetrolEngine* petrolEng, ElectricEngine* electricEng);
     ~HybridCar();
+
     void refill() override;
 };
